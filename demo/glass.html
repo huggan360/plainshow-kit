@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="orange">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kit glass demo</title>
+    <!-- The kit's liquid glass on a dashboard-like page. Serve the kit folder
+         (php -S localhost:8000) and open /demo/glass.html; add ?theme=light,
+         ?accent=teal (indigo, red, yellow) or ?menu=1 for an open menu. -->
+    <script>
+        (function () {
+            var q = new URLSearchParams(location.search);
+            if (q.get('theme')) document.documentElement.dataset.theme = q.get('theme');
+            if (q.get('accent')) document.documentElement.dataset.accent = q.get('accent');
+            // ?bg=stripes: a hard pattern behind the glass, to see the lens bend it.
+            if (q.get('bg') === 'stripes') document.documentElement.classList.add('demo-stripes');
+        })();
+    </script>
+    <style>
+        html.demo-stripes body.ps { background: repeating-linear-gradient(45deg, #ff5a1f 0 14px, #1d6bff 14px 28px, #f5f3ec 28px 42px); }
+        .demo-stripes .ps-backdrop { display: none; }
+    </style>
+    <link rel="stylesheet" href="../ui/css/boxicons.css">
+    <link rel="stylesheet" href="../ui/css/plainshow.css">
+    <script src="../ui/js/plainshow.js" defer></script>
+    <script src="../ui/js/backdrop.js" defer></script>
+</head>
+<body class="ps" data-ps-backdrop>
+<div class="ps-shell">
+    <aside class="ps-sidebar">
+        <div class="ps-sidebar__brand"><img class="ps-brand__logo" src="../ui/brand/plainshow-logo.webp" alt="PlainShow"></div>
+        <nav class="ps-nav">
+            <a class="ps-nav__item is-active" href="#"><i class="bx bx-grid-alt"></i>Dashboard</a>
+            <a class="ps-nav__item" href="#"><i class="bx bx-group"></i>Groups<span class="ps-nav__count">4</span></a>
+            <a class="ps-nav__item" href="#"><i class="bx bx-shield-quarter"></i>Roles</a>
+            <a class="ps-nav__item" href="#"><i class="bx bx-palette"></i>Design studio</a>
+            <a class="ps-nav__item" href="#"><i class="bx bx-refresh"></i>Updates</a>
+        </nav>
+        <div class="ps-sidebar__section">
+            <div class="ps-sidebar__label ps-eyebrow">Services</div>
+            <nav class="ps-nav">
+                <a class="ps-nav__item" href="#"><i class="bx bx-cloud"></i>Cloud</a>
+                <a class="ps-nav__item" href="#"><i class="bx bx-news"></i>Blog</a>
+                <a class="ps-nav__item" href="#"><i class="bx bx-wallet"></i>Split</a>
+            </nav>
+        </div>
+        <div class="ps-sidebar__foot">
+            <div class="ps-me">
+                <button class="ps-me__button" type="button">
+                    <span class="ps-avatar ps-avatar--sm"><span class="ps-avatar__initials">HH</span></span>
+                    <span class="ps-me__text"><span class="ps-me__name">Hugo</span><span class="ps-me__meta">@hugo</span></span>
+                    <i class="bx bx-chevron-up ps-me__chevron"></i>
+                </button>
+            </div>
+        </div>
+    </aside>
+    <div class="ps-main">
+        <header class="ps-topbar">
+            <span class="ps-topbar__title">Dashboard</span>
+            <span class="ps-topbar__spacer"></span>
+            <div class="ps-dropdown" id="menu">
+                <button class="ps-btn ps-btn--ghost ps-btn--icon" type="button"><i class="bx bx-dots-horizontal-rounded"></i></button>
+            </div>
+        </header>
+        <main class="ps-content">
+            <div class="ps-page-head ps-page-head--gradient">
+                <div>
+                    <h1 class="ps-page-head__title">Good evening, Hugo</h1>
+                    <p class="ps-page-head__text">Everything on the server, at a glance.</p>
+                </div>
+                <div class="ps-page-head__actions">
+                    <button class="ps-btn" type="button"><i class="bx bx-cog"></i>Arrange</button>
+                    <button class="ps-btn ps-btn--primary" type="button"><i class="bx bx-plus"></i>Add widget</button>
+                </div>
+            </div>
+
+            <div class="ps-widget-grid">
+                <section class="ps-frame ps-widget" data-size="m">
+                    <div class="ps-frame__panel">
+                        <div class="ps-widget__head"><span class="ps-widget__icon"><i class="bx bx-server"></i></span><span class="ps-widget__title">Server</span><span class="ps-widget__source">core</span></div>
+                        <div class="ps-chain">
+                            <div class="ps-gauge ps-gauge--green" style="--value: 34"><span class="ps-gauge__fill"></span><span>CPU</span><span>34%</span></div>
+                            <div class="ps-gauge ps-gauge--yellow" style="--value: 62"><span class="ps-gauge__fill"></span><span>Memory</span><span>62%</span></div>
+                            <div class="ps-gauge ps-gauge--orange" style="--value: 82"><span class="ps-gauge__fill"></span><span>Disk</span><span>82%</span></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="ps-frame ps-widget" data-size="m" data-glow="accent">
+                    <div class="ps-frame__panel">
+                        <div class="ps-widget__head"><span class="ps-widget__icon"><i class="bx bx-cloud"></i></span><span class="ps-widget__title">Cloud</span><span class="ps-widget__source">cloud</span></div>
+                        <div class="ps-metric ps-metric--accent"><div class="ps-metric__label">Used</div><div class="ps-metric__value">727 GB</div><div class="ps-metric__meta">of 932 GB</div></div>
+                    </div>
+                </section>
+                <section class="ps-frame ps-widget" data-size="m">
+                    <div class="ps-frame__panel">
+                        <div class="ps-widget__head"><span class="ps-widget__icon"><i class="bx bx-news"></i></span><span class="ps-widget__title">Latest posts</span><span class="ps-widget__source">blog</span></div>
+                        <ul class="ps-chain">
+                            <li class="ps-row"><span class="ps-row__body"><span class="ps-row__title">Autumn album</span><span class="ps-row__meta">2 days ago</span></span></li>
+                            <li class="ps-row"><span class="ps-row__body"><span class="ps-row__title">New server</span><span class="ps-row__meta">Last week</span></span></li>
+                        </ul>
+                    </div>
+                </section>
+                <section class="ps-frame ps-widget" data-size="l">
+                    <div class="ps-frame__panel">
+                        <div class="ps-widget__head"><span class="ps-widget__icon"><i class="bx bx-user-circle"></i></span><span class="ps-widget__title">Account</span></div>
+                        <div class="ps-tabs" style="margin-bottom: 18px"><button class="ps-tab is-active">Profile</button><button class="ps-tab">Security</button><button class="ps-tab">Devices</button></div>
+                        <label class="ps-field"><span class="ps-label">Display name</span><input class="ps-input" value="Hugo"></label>
+                        <div class="ps-inline"><label class="ps-switch"><input type="checkbox" checked><span></span></label><span class="ps-soft">Two-step sign-in</span></div>
+                        <div class="ps-frame__foot"><button class="ps-btn ps-btn--primary">Save</button><button class="ps-btn ps-btn--ghost">Cancel</button></div>
+                    </div>
+                </section>
+                <section class="ps-frame ps-frame--gradient ps-widget" data-size="l">
+                    <div class="ps-frame__panel">
+                        <div class="ps-widget__head"><span class="ps-widget__icon"><i class="bx bx-refresh"></i></span><span class="ps-widget__title">Updates</span></div>
+                        <ul class="ps-list">
+                            <li class="ps-row"><i class="bx bx-check-circle ps-row__icon"></i><span class="ps-row__body"><span class="ps-row__title">Core v1.21.0</span><span class="ps-row__meta">Installed</span></span><span class="ps-badge ps-badge--green">Up to date</span></li>
+                            <li class="ps-row"><i class="bx bx-download ps-row__icon"></i><span class="ps-row__body"><span class="ps-row__title">Kit v1.14.0</span><span class="ps-row__meta">Liquid glass</span></span><span class="ps-badge ps-badge--accent">New</span></li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</div>
+<div class="ps-toasts"><div class="ps-toast"><i class="bx bx-check-circle"></i><span>Saved. Your dashboard is up to date.</span></div></div>
+<script>
+    if (new URLSearchParams(location.search).get('menu')) {
+        document.getElementById('menu').insertAdjacentHTML('beforeend',
+            '<div class="ps-dropdown__menu"><div class="ps-dropdown__head"><span class="ps-avatar ps-avatar--sm"><span class="ps-avatar__initials">HH</span></span><span>Hugo</span></div>' +
+            '<div class="ps-dropdown__sep"></div><a class="ps-dropdown__item" href="#"><i class="bx bx-user"></i>Account</a>' +
+            '<div class="ps-dropdown__lang"><span>Language</span><span class="ps-lang"><button class="is-active">EN</button><button>NL</button><button>SV</button></span></div>' +
+            '<a class="ps-dropdown__item" href="#"><i class="bx bx-log-out"></i>Sign out</a></div>');
+    }
+</script>
+</body>
+</html>

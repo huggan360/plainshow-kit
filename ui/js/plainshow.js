@@ -2,6 +2,18 @@
  * PlainShow UI behaviour for server-rendered pages: theme, dropdowns,
  * the mobile menu and toasts. The React apps use the matching components.
  */
+/* Liquid glass (glass.js, next to this file) comes along with this script,
+   once per page, so every app gets it without new markup. */
+(function () {
+    var me = document.currentScript;
+    if (window.PlainShowGlass || window.__psGlassLoading || !me || !me.src) return;
+    window.__psGlassLoading = true;
+    var script = document.createElement('script');
+    script.src = me.src.replace(/[^/?#]+\.js(?=[?#]|$)/, 'glass.js');
+    if (me.nonce) script.nonce = me.nonce;
+    document.head.appendChild(script);
+})();
+
 (function () {
     'use strict';
 

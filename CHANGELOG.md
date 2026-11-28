@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Liquid glass instead of the frosted blur. Frames, page headings, the sidebar, top bars, the tab bar, menus and toasts are clear glass with a specular rim and a soft depth; buttons, active items, tabs and inputs are glass chips and wells inside it.
+- The lens (`ui/js/glass.js`): in Chrome, Edge and other Chromium browsers what is behind the glass bends around its rim, with a hint of colour split. It loads by itself with `plainshow.js` or `backdrop.js`; Firefox and Safari keep the glass without the bending.
+- `.ps-glass` (with `--thick`, `--clear`, `--flat`), `.ps-glass-chip`, `.ps-glass-well` and the `--ps-glass-*` tokens, for app surfaces of their own. Menus stay nearly solid, as they open inside glass bars.
+- Less transparency when the system asks for it (`prefers-reduced-transparency`).
+- `demo/glass.html`: the glass on a dashboard-like page.
+
 ## v1.13.1
 
 - The backdrop's light is as gentle in every theme colour as in orange: teal and yellow, which look brighter, are toned down.

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.15.1
+
+- A folded sidebar stays folded from the first moment on every PlainShow site: `Theme::attributes()` prints it on `<html>` from the shared `ps_sidebar` cookie.
+- Snappier: the sidebar opens at once and only its edge moves (the content makes room in one step), and the glass lens bends in one pass instead of three (no colour split unless a surface asks for `--ps-glass-dispersion`).
+- The folded rail shows only icons: sub-items, meters and other extras (Cloud's folders, storage and calendars) wait for the open sidebar.
+- The account menu at the foot of a folded sidebar opens at full width, above the avatar.
+
 ## v1.15.0
 
 - Calmer glass: no sheen, no bright rim and no shadow on frames; only the frame around a box is see-through, its inner panel is solid again. Buttons, tabs and active items look as before.

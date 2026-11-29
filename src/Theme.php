@@ -17,6 +17,9 @@ final class Theme
 
     public const DEFAULT = 'orange';
 
+    /** The sidebar folded to a rail on computers (js/shell.js sets it, for the whole domain). */
+    public const SIDEBAR_COOKIE = 'ps_sidebar';
+
     /** Every theme colour, with its swatch colour (the accent itself). */
     public const ACCENTS = [
         'orange' => '#fc5000',
@@ -39,11 +42,22 @@ final class Theme
         return is_string($cookie) && self::valid($cookie) ? $cookie : self::DEFAULT;
     }
 
-    /** ` data-accent="teal"` for the <html> element (empty for orange, the default). */
+    /** Whether the person folded the sidebar to its rail. */
+    public static function sidebarFolded(): bool
+    {
+        return ($_COOKIE[self::SIDEBAR_COOKIE] ?? null) === 'collapsed';
+    }
+
+    /**
+     * The <html> attributes: ` data-accent="teal"` (none for orange, the
+     * default) and ` data-ps-sidebar="collapsed"` when the sidebar is folded,
+     * so a page is drawn in its colour and with its sidebar from the start.
+     */
     public static function attributes(?string $accent = null): string
     {
         $accent = self::valid($accent) ? $accent : self::accent();
 
-        return $accent === self::DEFAULT ? '' : ' data-accent="' . htmlspecialchars($accent, ENT_QUOTES, 'UTF-8') . '"';
+        return ($accent === self::DEFAULT ? '' : ' data-accent="' . htmlspecialchars($accent, ENT_QUOTES, 'UTF-8') . '"')
+            . (self::sidebarFolded() ? ' data-ps-sidebar="collapsed"' : '');
     }
 }

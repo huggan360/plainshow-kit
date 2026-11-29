@@ -123,7 +123,7 @@
     --ps-glass-saturate: 1.7;
     --ps-glass-bezel: 12px;
     --ps-glass-refraction: 24;
-    --ps-glass-dispersion: .5;
+    --ps-glass-dispersion: 0;
 }
 /* With the lens on, the bent rim carries the depth: less blur. */
 :root.ps-glass-lens { --ps-glass-blur: 3px; --ps-glass-blur-bar: 10px; }
@@ -628,7 +628,6 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
    for anything that lines up with it. Phones keep the drawer. */
 @media (min-width: 992px) {
     .ps-shell { --ps-sidebar-gap: 12px; --ps-sidebar-rail: 80px; --ps-sidebar-inset: calc(var(--ps-frame-pad) + 8px); }
-    :root[data-ps-shell-ready] .ps-shell { transition: grid-template-columns .26s cubic-bezier(.2, .8, .2, 1) .06s; }
     .ps-sidebar {
         top: var(--ps-sidebar-gap); height: calc(100vh - 2 * var(--ps-sidebar-gap)); height: calc(100dvh - 2 * var(--ps-sidebar-gap));
         margin: var(--ps-sidebar-gap) 0 var(--ps-sidebar-gap) var(--ps-sidebar-gap);
@@ -650,7 +649,10 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
     /* The contents narrow with the sidebar and clip at the inner panel, so the
        folded rail shows only the icons, the mark and the avatar. */
     .ps-sidebar > * { width: calc(var(--ps-sidebar-open) - var(--ps-sidebar-gap) - 2px - 2 * var(--ps-sidebar-inset)); }
-    :root[data-ps-shell-ready] .ps-sidebar > * { transition: width .26s cubic-bezier(.2, .8, .2, 1) .06s; }
+    .ps-sidebar { clip-path: inset(0 0 0 0 round var(--ps-frame-radius)); }
+    :root[data-ps-shell-ready] .ps-sidebar { transition: clip-path .2s cubic-bezier(.2, .8, .2, 1); }
+    .ps-sidebar .ps-me.is-open { z-index: 5; }
+    .ps-sidebar .ps-dropdown__menu--up { right: auto; width: calc(var(--ps-sidebar-open) - var(--ps-sidebar-gap) - 2px - 2 * var(--ps-sidebar-inset)); }
     .ps-sidebar .ps-nav__item, .ps-sidebar .ps-me__button { overflow: hidden; white-space: nowrap; }
     .ps-sidebar .ps-me { min-width: 0; }
     .ps-sidebar__brand { position: relative; }
@@ -667,18 +669,21 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
     }
     .ps-sidebar__toggle:hover { background: var(--ps-hover); color: var(--ps-text); }
 
-    /* Folded, and not pointed at or used from the keyboard: the rail. */
-    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) {
-        --ps-sidebar: calc(var(--ps-sidebar-rail) + var(--ps-sidebar-gap));
-    }
-    :root[data-ps-shell-ready][data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) {
-        transition-delay: .2s;
-    }
+    /* Folded, and not pointed at or used from the keyboard: the rail.
+       Opening is at once: the content makes room in one step and only the
+       sidebar's edge moves (a clip, cheap to draw). Folding waits a moment
+       after the pointer leaves, slides the edge in, then gives the room back. */
+    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) { --ps-sidebar: calc(var(--ps-sidebar-rail) + var(--ps-sidebar-gap)); }
+    :root[data-ps-shell-ready][data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) { transition: grid-template-columns 0s linear .32s; }
+    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar { clip-path: inset(0 calc(100% - var(--ps-sidebar-rail)) 0 0 round var(--ps-frame-radius)); }
+    :root[data-ps-shell-ready][data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar { transition: clip-path .2s cubic-bezier(.4, 0, .2, 1) .12s; }
+    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar > * { width: calc(var(--ps-sidebar-rail) - 2px - 2 * var(--ps-sidebar-inset)); }
+    :root[data-ps-shell-ready][data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar > * { transition: width 0s linear .32s; }
     :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar :is(.ps-brand__logo, .ps-brand__suffix, .ps-sidebar__label, .ps-nav__count, .ps-sidebar__toggle) { opacity: 0; pointer-events: none; }
     :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar .ps-sidebar__brand::before { opacity: 1; }
     :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar .ps-me__button { padding-left: 5px; }
-    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar > * { width: calc(var(--ps-sidebar-rail) - 2px - 2 * var(--ps-sidebar-inset)); }
-    :root[data-ps-shell-ready] :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar > * { transition-delay: .2s; }
+    /* The rail is icons only: sub-items, meters and other extras wait for the open sidebar. */
+    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar :is(.ps-nav > :not(.ps-nav__item), .ps-nav__item--sub, .ps-sidebar__foot > :not(.ps-nav__item, .ps-me, .ps-dropdown)) { display: none; }
 }
 
 /* ---------- Top navigation (apps that navigate across the top, like the blog) ---------- */

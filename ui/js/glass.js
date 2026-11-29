@@ -17,7 +17,7 @@
  * and toasts. Each may set, in CSS:
  *   --ps-glass-bezel       width of the bending rim (18px)
  *   --ps-glass-refraction  how far it bends, in px (30; 0 turns the lens off)
- *   --ps-glass-dispersion  colour split, 0 to 1 (.5)
+ *   --ps-glass-dispersion  colour split, 0 to 1 (0: it costs three passes)
  * data-ps-glass="flat" turns the lens off for one element. Glass inside
  * other glass gets no lens (it could only bend its parent, not the page).
  *
@@ -207,7 +207,7 @@
         if (/%$/.test(radiusText)) radius = Math.min(w, h) * radius / 100;
         radius = Math.min(radius, w / 2, h / 2);
         var bezel = Math.min(number(style, '--ps-glass-bezel', 18), w / 2, h / 2);
-        var dispersion = lowPower ? 0 : Math.max(0, Math.min(1, number(style, '--ps-glass-dispersion', 0.5)));
+        var dispersion = lowPower ? 0 : Math.max(0, Math.min(1, number(style, '--ps-glass-dispersion', 0)));
         var key = [w, h, Math.round(radius), Math.round(bezel), refraction, dispersion].join('-');
 
         if (surfaces.get(node) === key) return;

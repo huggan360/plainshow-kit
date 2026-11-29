@@ -90,26 +90,27 @@
     --ps-shadow: 0 24px 64px rgba(0, 0, 0, .35);
 
     --ps-sidebar: 264px;
+    --ps-sidebar-open: 264px;   /* the sidebar's width when open; --ps-sidebar follows it */
     --ps-topbar: 56px;
 
     /* Liquid glass colours (see Liquid glass below). Tints are see-through;
        the specular rim is the light caught by the glass edge. */
-    --ps-glass-tint: rgba(38, 38, 36, .26);
-    --ps-glass-tint-inner: rgba(17, 17, 16, .56);
+    --ps-glass-tint: rgba(32, 32, 31, .34);
+    /* The inner panel is solid: only the frame around it is glass. */
+    --ps-glass-tint-inner: #151515;
     --ps-glass-tint-bar: rgba(21, 21, 21, .46);
     --ps-glass-tint-thick: rgba(31, 31, 30, .84);
     --ps-glass-tint-menu: rgba(31, 31, 30, .95);
     --ps-glass-chip: rgba(255, 255, 255, .075);
     --ps-glass-chip-hover: rgba(255, 255, 255, .12);
     --ps-glass-well: rgba(0, 0, 0, .2);
-    --ps-glass-edge: rgba(255, 255, 255, .1);
-    --ps-glass-edge-inner: rgba(255, 255, 255, .065);
-    --ps-glass-inner-hi: rgba(255, 255, 255, .06);
-    --ps-glass-spec: rgba(255, 255, 255, .6);
-    --ps-glass-spec-soft: rgba(255, 255, 255, .16);
-    --ps-glass-sheen: linear-gradient(to bottom right, rgba(255, 255, 255, .08), rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0) 68%, rgba(255, 255, 255, .035));
-    --ps-glass-glow: inset 0 1px 0 rgba(255, 255, 255, .09), inset 0 0 24px rgba(255, 255, 255, .03);
-    --ps-glass-depth: 0 18px 48px rgba(0, 0, 0, .3), 0 2px 8px rgba(0, 0, 0, .18);
+    --ps-glass-edge: #373736;
+    --ps-glass-edge-inner: #2d2d2d;
+    --ps-glass-inner-hi: transparent;
+    /* Kept for apps that use them; the glass has no sheen, glow or shadow. */
+    --ps-glass-sheen: linear-gradient(transparent, transparent);
+    --ps-glass-glow: 0 0 0 0 transparent;
+    --ps-glass-depth: 0 0 0 0 transparent;
     --ps-glass-brightness: 1;
 }
 
@@ -120,8 +121,8 @@
     --ps-glass-blur: 7px;
     --ps-glass-blur-bar: 14px;
     --ps-glass-saturate: 1.7;
-    --ps-glass-bezel: 18px;
-    --ps-glass-refraction: 30;
+    --ps-glass-bezel: 12px;
+    --ps-glass-refraction: 24;
     --ps-glass-dispersion: .5;
 }
 /* With the lens on, the bent rim carries the depth: less blur. */
@@ -162,22 +163,17 @@
     --ps-violet: #5b3cc4;
     --ps-violet-bg: #ebe4fd;
     --ps-shadow: 0 24px 64px rgba(31, 30, 29, .12);
-    --ps-glass-tint: rgba(255, 255, 255, .3);
-    --ps-glass-tint-inner: rgba(255, 255, 255, .66);
+    --ps-glass-tint: rgba(240, 238, 230, .34);
+    --ps-glass-tint-inner: #ffffff;
     --ps-glass-tint-bar: rgba(250, 249, 245, .55);
     --ps-glass-tint-thick: rgba(252, 251, 248, .88);
     --ps-glass-tint-menu: rgba(252, 251, 248, .96);
     --ps-glass-chip: rgba(255, 255, 255, .62);
     --ps-glass-chip-hover: rgba(255, 255, 255, .85);
     --ps-glass-well: rgba(73, 62, 30, .06);
-    --ps-glass-edge: rgba(31, 30, 29, .09);
-    --ps-glass-edge-inner: rgba(31, 30, 29, .07);
-    --ps-glass-inner-hi: rgba(255, 255, 255, .85);
-    --ps-glass-spec: rgba(255, 255, 255, .98);
-    --ps-glass-spec-soft: rgba(255, 255, 255, .55);
-    --ps-glass-sheen: linear-gradient(to bottom right, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .22));
-    --ps-glass-glow: inset 0 1px 0 rgba(255, 255, 255, .75), inset 0 0 24px rgba(255, 255, 255, .22);
-    --ps-glass-depth: 0 18px 48px rgba(31, 30, 29, .1), 0 2px 8px rgba(31, 30, 29, .06);
+    --ps-glass-edge: #e1ded3;
+    --ps-glass-edge-inner: #e6e3da;
+    --ps-glass-inner-hi: transparent;
     --ps-glass-brightness: 1.05;
 }
 
@@ -295,9 +291,9 @@ img[src*='brand/plainshow-logo'], img[src*='brand/plainshow-icon'] { filter: var
 
 /* ---------- Liquid glass ----------
    One material for every surface that floats over the page. In all browsers:
-   a clear tint with a sheen, a light blur that lifts the colours, the
-   specular rim (::before, brightest where the light from the top left meets
-   the edge) and a soft depth shadow. In Chromium js/glass.js adds the lens:
+   a see-through tint and a light blur that lifts the colours, with the usual
+   border. Inner panels are solid; only the frame around them is glass. In
+   Chromium js/glass.js adds the lens:
    it sets --ps-glass-url to an SVG filter made for the surface's size and
    corners, so what is behind bends around the rim like thick glass.
 
@@ -313,25 +309,17 @@ img[src*='brand/plainshow-logo'], img[src*='brand/plainshow-icon'] { filter: var
    active items: --ps-glass-chip) and wells (inputs, tabs: --ps-glass-well). */
 .ps-glass, .ps-frame, .ps-page-head, .ps-toast, .ps-dropdown__menu, .ps-switcher__panel {
     border: 1px solid var(--ps-glass-edge);
-    background: var(--ps-glass-sheen), var(--ps-glass-tint);
-    box-shadow: var(--ps-glass-glow), var(--ps-glass-depth);
+    background: var(--ps-glass-tint);
     -webkit-backdrop-filter: blur(var(--ps-glass-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
     backdrop-filter: var(--ps-glass-url,) blur(var(--ps-glass-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
 }
 .ps-glass { position: relative; border-radius: var(--ps-frame-radius); }
-.ps-glass::before, .ps-frame::before, .ps-page-head:not(.ps-page-head--gradient)::before, .ps-toast::before, .ps-dropdown__menu::before, .ps-switcher__panel::before {
-    content: ''; position: absolute; inset: -1px; z-index: 2; padding: 1px; border-radius: inherit; pointer-events: none;
-    background:
-        linear-gradient(to bottom right, var(--ps-glass-spec) 0%, var(--ps-glass-spec-soft) 16%, transparent 36%, transparent 66%, var(--ps-glass-spec-soft) 90%, var(--ps-glass-spec) 100%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    opacity: .75;
-}
-.ps-glass--thick, .ps-modal-backdrop .ps-frame { background: var(--ps-glass-sheen), var(--ps-glass-tint-thick); --ps-glass-blur: 24px; }
+.ps-glass--thick, .ps-modal-backdrop .ps-frame { background: var(--ps-glass-tint-thick); --ps-glass-blur: 24px; }
 /* Menus open inside bars that are glass already, where they cannot blur the
    page: nearly solid, with the glass's rim and sheen. */
-.ps-dropdown__menu, .ps-switcher__panel { background: var(--ps-glass-sheen), var(--ps-glass-tint-menu); --ps-glass-blur: 24px; }
-.ps-glass--clear { background: var(--ps-glass-sheen), transparent; --ps-glass-blur: 1px; }
+.ps-dropdown__menu, .ps-switcher__panel { background: var(--ps-glass-tint-menu); --ps-glass-blur: 24px; }
+.ps-toast, .ps-dropdown__menu, .ps-switcher__panel { box-shadow: var(--ps-shadow); }
+.ps-glass--clear { background: transparent; --ps-glass-blur: 1px; }
 .ps-glass--flat { --ps-glass-refraction: 0; }
 /* The materials inside glass: a chip (raised) and a well (sunken). */
 .ps-glass-chip { background: var(--ps-glass-chip); box-shadow: inset 0 1px 0 var(--ps-glass-inner-hi), inset 0 0 0 1px var(--ps-glass-edge-inner); }
@@ -354,7 +342,6 @@ img[src*='brand/plainshow-logo'], img[src*='brand/plainshow-icon'] { filter: var
     border: 1px solid var(--ps-glass-edge-inner);
     border-radius: calc(var(--ps-frame-radius) - var(--ps-frame-pad));
     background: radial-gradient(120% 90% at 0% 100%, var(--ps-glow), transparent 55%), var(--ps-glass-tint-inner);
-    box-shadow: inset 0 1px 0 var(--ps-glass-inner-hi);
     overflow: hidden;
     min-width: 0;
 }
@@ -405,22 +392,15 @@ img[src*='brand/plainshow-logo'], img[src*='brand/plainshow-icon'] { filter: var
 .ps-btn:active { transform: translateY(1px); }
 .ps-btn:disabled, .ps-btn[aria-disabled='true'] { opacity: .5; cursor: not-allowed; }
 .ps-btn .bx { font-size: 1.05rem; }
-/* Buttons are glass chips: the edge catches the light. Primary is the theme
-   colour with a gloss over its top half. */
-.ps-btn { box-shadow: inset 0 1px 0 var(--ps-glass-inner-hi), inset 0 0 0 1px var(--ps-glass-edge-inner); }
-.ps-btn--primary, .ps-btn--gradient {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, 0) 55%), var(--ps-btn-primary-bg);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(0, 0, 0, .14), 0 4px 14px rgba(var(--ps-accent-rgb), .28);
-}
-.ps-btn--primary { color: var(--ps-btn-primary-fg); }
-.ps-btn--primary:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .24), rgba(255, 255, 255, 0) 55%), var(--ps-accent-hover); }
+.ps-btn--primary { background: var(--ps-btn-primary-bg); color: var(--ps-btn-primary-fg); }
+.ps-btn--primary:hover { background: var(--ps-accent-hover); }
 .ps-btn--light { background: #ffffff; color: #0b0b0b; }
 .ps-btn--light:hover { background: #ffffff; opacity: .88; }
-.ps-btn--ghost { background: transparent; color: var(--ps-text-soft); box-shadow: none; }
+.ps-btn--ghost { background: transparent; color: var(--ps-text-soft); }
 .ps-btn--ghost:hover { background: var(--ps-hover); color: var(--ps-text); }
 .ps-btn--danger { background: var(--ps-red-bg); color: var(--ps-red); }
 .ps-btn--danger:hover { background: var(--ps-red-bg); opacity: .85; }
-.ps-btn--gradient { position: relative; color: var(--ps-btn-primary-fg); }
+.ps-btn--gradient { position: relative; background: var(--ps-btn-primary-bg); color: var(--ps-btn-primary-fg); }
 .ps-btn--gradient::before { content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: calc(var(--ps-radius-sm) + 2px); background: var(--ps-gradient); }
 .ps-btn--lg { min-height: 44px; padding: 0 18px; font-size: var(--ps-text-md); border-radius: 8px; }
 .ps-btn--sm { min-height: 28px; padding: 0 9px; font-size: var(--ps-text-sm); }
@@ -493,7 +473,7 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
 .ps-alert--success { border-color: rgba(111, 207, 143, .25); background: var(--ps-green-bg); color: var(--ps-green); }
 .ps-alert--info { border-color: rgba(109, 167, 236, .25); background: var(--ps-blue-bg); color: var(--ps-blue); }
 .ps-toasts { position: fixed; z-index: 90; right: 20px; bottom: 20px; display: grid; gap: 10px; width: min(380px, calc(100vw - 32px)); }
-.ps-toast { position: relative; display: flex; gap: 10px; align-items: flex-start; padding: 13px 14px; border-radius: 16px; background: var(--ps-glass-sheen), var(--ps-glass-tint-thick); --ps-glass-blur: 20px; --ps-glass-bezel: 12px; --ps-glass-refraction: 24; font-size: var(--ps-text-sm); animation: ps-rise .2s ease; }
+.ps-toast { position: relative; display: flex; gap: 10px; align-items: flex-start; padding: 13px 14px; border-radius: 16px; background: var(--ps-glass-tint-thick); --ps-glass-blur: 20px; --ps-glass-bezel: 12px; --ps-glass-refraction: 24; font-size: var(--ps-text-sm); animation: ps-rise .2s ease; }
 @media (max-width: 640px) { .ps-toasts { left: 16px; right: 16px; bottom: calc(76px + env(safe-area-inset-bottom)); width: auto; } }
 
 /* ---------- Avatar (ported from woc) ---------- */
@@ -600,7 +580,6 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
     content: ''; position: absolute; inset: var(--ps-frame-pad); z-index: -1; pointer-events: none;
     border: 1px solid var(--ps-glass-edge-inner); border-radius: calc(var(--ps-frame-radius) - var(--ps-frame-pad));
     background: radial-gradient(120% 90% at 0% 100%, var(--ps-glow, transparent), transparent 55%), var(--ps-glass-tint-inner);
-    box-shadow: inset 0 1px 0 var(--ps-glass-inner-hi);
 }
 .ps-page-head--gradient::after { border-color: transparent; }
 .ps-page-head--gradient::before {
@@ -619,7 +598,7 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
 .ps-menu-toggle { display: none; }
 @media (max-width: 991px) {
     .ps-shell { grid-template-columns: minmax(0, 1fr); }
-    .ps-sidebar { position: fixed; z-index: 70; inset: 0 auto 0 0; width: min(300px, 86vw); transform: translateX(-102%); transition: transform .22s ease; box-shadow: var(--ps-shadow); background: var(--ps-glass-sheen), var(--ps-glass-tint-thick); --ps-glass-blur-bar: 24px; }
+    .ps-sidebar { position: fixed; z-index: 70; inset: 0 auto 0 0; width: min(300px, 86vw); transform: translateX(-102%); transition: transform .22s ease; box-shadow: var(--ps-shadow); background: var(--ps-glass-tint-thick); --ps-glass-blur-bar: 24px; }
     .ps-shell.is-menu-open .ps-sidebar { transform: none; }
     .ps-shell.is-menu-open::after { content: ''; position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .55); }
     .ps-menu-toggle { display: inline-flex; }
@@ -637,6 +616,69 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
     .ps-tabbar__item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 10px; color: var(--ps-text-muted); text-decoration: none; font-size: var(--ps-text-xs); font-weight: 500; }
     .ps-tabbar__item .bx { font-size: 1.35rem; }
     .ps-tabbar__item.is-active { color: var(--ps-text); background: var(--ps-glass-chip); box-shadow: inset 0 1px 0 var(--ps-glass-inner-hi), inset 0 0 0 1px var(--ps-glass-edge-inner); }
+}
+
+/* ---------- Floating sidebar (computers) ----------
+   From 992 px the sidebar floats: a gap from the screen's edges, the frame's
+   corners, a glass shell around a solid inner panel. Its toggle (js/shell.js,
+   remembered in the ps_sidebar cookie for every PlainShow site) folds it to a
+   rail of icons with the PlainShow mark; pointing at the rail opens it again
+   for as long as the pointer stays. The content always makes room: the
+   sidebar never covers it. --ps-sidebar is the column's width at any moment,
+   for anything that lines up with it. Phones keep the drawer. */
+@media (min-width: 992px) {
+    .ps-shell { --ps-sidebar-gap: 12px; --ps-sidebar-rail: 80px; --ps-sidebar-inset: calc(var(--ps-frame-pad) + 8px); }
+    :root[data-ps-shell-ready] .ps-shell { transition: grid-template-columns .26s cubic-bezier(.2, .8, .2, 1) .06s; }
+    .ps-sidebar {
+        top: var(--ps-sidebar-gap); height: calc(100vh - 2 * var(--ps-sidebar-gap)); height: calc(100dvh - 2 * var(--ps-sidebar-gap));
+        margin: var(--ps-sidebar-gap) 0 var(--ps-sidebar-gap) var(--ps-sidebar-gap);
+        padding: calc(var(--ps-frame-pad) + 12px) calc(var(--ps-frame-pad) + 8px) calc(var(--ps-frame-pad) + 8px);
+        border: 1px solid var(--ps-glass-edge); border-radius: var(--ps-frame-radius);
+        background: var(--ps-glass-tint); box-shadow: none; isolation: isolate;
+        overflow-x: hidden; scrollbar-width: none;
+        --ps-glass-bezel: 12px; --ps-glass-refraction: 24;
+        -webkit-backdrop-filter: blur(var(--ps-glass-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
+        backdrop-filter: var(--ps-glass-url,) blur(var(--ps-glass-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
+    }
+    .ps-sidebar::-webkit-scrollbar { display: none; }
+    /* The inner panel, solid, as in a frame. */
+    .ps-sidebar::after {
+        content: ''; position: absolute; inset: var(--ps-frame-pad); z-index: -1; pointer-events: none;
+        border: 1px solid var(--ps-glass-edge-inner); border-radius: calc(var(--ps-frame-radius) - var(--ps-frame-pad));
+        background: var(--ps-glass-tint-inner);
+    }
+    /* The contents narrow with the sidebar and clip at the inner panel, so the
+       folded rail shows only the icons, the mark and the avatar. */
+    .ps-sidebar > * { width: calc(var(--ps-sidebar-open) - var(--ps-sidebar-gap) - 2px - 2 * var(--ps-sidebar-inset)); }
+    :root[data-ps-shell-ready] .ps-sidebar > * { transition: width .26s cubic-bezier(.2, .8, .2, 1) .06s; }
+    .ps-sidebar .ps-nav__item, .ps-sidebar .ps-me__button { overflow: hidden; white-space: nowrap; }
+    .ps-sidebar .ps-me { min-width: 0; }
+    .ps-sidebar__brand { position: relative; }
+    .ps-sidebar__brand::before {
+        content: ''; position: absolute; left: 8px; top: 4px; width: 26px; height: 30px; pointer-events: none;
+        background: url(../brand/plainshow-icon.webp) center / contain no-repeat; filter: var(--ps-logo-filter);
+        opacity: 0; transition: opacity .18s ease;
+    }
+    .ps-sidebar :is(.ps-brand__logo, .ps-brand__suffix, .ps-sidebar__label, .ps-nav__count, .ps-sidebar__toggle) { transition: opacity .18s ease; }
+    .ps-sidebar__toggle {
+        position: absolute; right: 0; top: 4px; display: inline-flex; align-items: center; justify-content: center;
+        width: 30px; height: 30px; padding: 0; border: 0; border-radius: 9px; background: none;
+        color: var(--ps-text-muted); font-size: 1.2rem; cursor: pointer;
+    }
+    .ps-sidebar__toggle:hover { background: var(--ps-hover); color: var(--ps-text); }
+
+    /* Folded, and not pointed at or used from the keyboard: the rail. */
+    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) {
+        --ps-sidebar: calc(var(--ps-sidebar-rail) + var(--ps-sidebar-gap));
+    }
+    :root[data-ps-shell-ready][data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) {
+        transition-delay: .2s;
+    }
+    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar :is(.ps-brand__logo, .ps-brand__suffix, .ps-sidebar__label, .ps-nav__count, .ps-sidebar__toggle) { opacity: 0; pointer-events: none; }
+    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar .ps-sidebar__brand::before { opacity: 1; }
+    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar .ps-me__button { padding-left: 5px; }
+    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar > * { width: calc(var(--ps-sidebar-rail) - 2px - 2 * var(--ps-sidebar-inset)); }
+    :root[data-ps-shell-ready] :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar > * { transition-delay: .2s; }
 }
 
 /* ---------- Top navigation (apps that navigate across the top, like the blog) ---------- */
@@ -733,10 +775,10 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
 .ps-table .ps-col-check { width: 40px; }
 
 /* ---------- Tabs ---------- */
-.ps-tabs { display: flex; gap: 4px; padding: 4px; border: 0; border-radius: 12px; background: var(--ps-glass-well); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .14), inset 0 0 0 1px var(--ps-glass-edge-inner); overflow-x: auto; scrollbar-width: none; }
+.ps-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--ps-panel-border); border-radius: 12px; background: var(--ps-panel); overflow-x: auto; scrollbar-width: none; }
 .ps-tab { flex: none; padding: 7px 12px; border: 0; border-radius: 8px; background: none; color: var(--ps-text-muted); font: 500 var(--ps-text-sm)/1 var(--ps-font-sans); text-decoration: none; cursor: pointer; }
 .ps-tab:hover { color: var(--ps-text); }
-.ps-tab.is-active { background: var(--ps-glass-chip); color: var(--ps-text); box-shadow: inset 0 -2px 0 var(--ps-accent), inset 0 1px 0 var(--ps-glass-inner-hi), inset 0 0 0 1px var(--ps-glass-edge-inner); }
+.ps-tab.is-active { background: var(--ps-btn-bg); color: var(--ps-text); box-shadow: inset 0 -2px 0 var(--ps-accent); }
 
 /* ---------- Modal (p3) ---------- */
 .ps-modal-backdrop { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 6vh 16px 16px; background: rgba(0, 0, 0, .6); backdrop-filter: blur(3px); animation: ps-fade .15s ease; overflow-y: auto; }
@@ -749,7 +791,7 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
 .ps-modal .ps-frame__panel { padding: 0; }
 
 /* ---------- Metric cards (PlainShow gradients) ---------- */
-.ps-metric { position: relative; padding: 18px; border-radius: 18px; color: #fff; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.ps-metric { position: relative; padding: 18px; border-radius: 18px; color: #fff; overflow: hidden; }
 .ps-metric__label { font-size: var(--ps-text-xs); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
 .ps-metric__value { margin-top: 8px; font-size: var(--ps-text-2xl); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
 .ps-metric__meta { margin-top: 6px; font-size: var(--ps-text-sm); opacity: .85; }

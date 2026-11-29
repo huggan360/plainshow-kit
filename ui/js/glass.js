@@ -245,8 +245,18 @@
         }
     }
 
+    // While a surface changes size (the sidebar folding, the content making
+    // room) its lens is set aside and made again once the size holds still.
+    var settling = new Map();
     var resizes = new ResizeObserver(function (entries) {
-        entries.forEach(function (entry) { schedule(entry.target); });
+        entries.forEach(function (entry) {
+            var node = entry.target;
+            var key = surfaces.get(node);
+            if (key && key.indexOf(node.offsetWidth + '-' + node.offsetHeight + '-') === 0) return;   // the size its lens was made for
+            if (key) clear(node);
+            clearTimeout(settling.get(node));
+            settling.set(node, setTimeout(function () { settling.delete(node); schedule(node); }, 160));
+        });
     });
 
     function attach(node) {

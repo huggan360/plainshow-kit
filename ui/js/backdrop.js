@@ -10,16 +10,21 @@
  * child of <body>, or set data-ps-backdrop on <body> and one is created.
  * It draws once, still, when the person prefers reduced motion.
  */
-/* Liquid glass (glass.js, next to this file) comes along with this script,
-   once per page, so every app gets it without new markup. */
+/* Liquid glass (glass.js) and the sidebar's fold (shell.js), next to this
+   file, come along with this script once per page, so every app gets them
+   without new markup. The fold is set at once, before they load. */
 (function () {
     var me = document.currentScript;
-    if (window.PlainShowGlass || window.__psGlassLoading || !me || !me.src) return;
-    window.__psGlassLoading = true;
-    var script = document.createElement('script');
-    script.src = me.src.replace(/[^/?#]+\.js(?=[?#]|$)/, 'glass.js');
-    if (me.nonce) script.nonce = me.nonce;
-    document.head.appendChild(script);
+    var html = document.documentElement;
+    if (!html.hasAttribute('data-ps-sidebar')) html.setAttribute('data-ps-sidebar', /(?:^|; )ps_sidebar=collapsed(?:;|$)/.test(document.cookie) ? 'collapsed' : 'open');
+    if (window.__psKitLoading || !me || !me.src) return;
+    window.__psKitLoading = true;
+    ['glass.js', 'shell.js'].forEach(function (name) {
+        var script = document.createElement('script');
+        script.src = me.src.replace(/[^/?#]+\.js(?=[?#]|$)/, name);
+        if (me.nonce) script.nonce = me.nonce;
+        document.head.appendChild(script);
+    });
 })();
 
 (function () {

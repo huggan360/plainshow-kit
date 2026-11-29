@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.15.0
+
+- Calmer glass: no sheen, no bright rim and no shadow on frames; only the frame around a box is see-through, its inner panel is solid again. Buttons, tabs and active items look as before.
+- On computers the sidebar floats: a gap from the screen's edges, the frame's corners, a glass frame around a solid panel. Its toggle (`js/shell.js`, the `ps_sidebar` cookie for every site) folds it to a rail of icons with the PlainShow mark; pointing at the rail opens it while the pointer stays. The content always makes room, so the sidebar never covers it. Phones keep the drawer.
+- The lens waits until a surface has its new size before bending again.
+
 ## v1.14.0
 
 - Liquid glass instead of the frosted blur. Frames, page headings, the sidebar, top bars, the tab bar, menus and toasts are clear glass with a specular rim and a soft depth; buttons, active items, tabs and inputs are glass chips and wells inside it.

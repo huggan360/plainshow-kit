@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.15.2
+
+- The sidebar and the content move together: the frame keeps its shape while it grows and shrinks, what is inside it widens with it, and the content beside it changes size at the same speed and easing.
+- `data-ps-shell-moving` on `<html>` while the sidebar moves, for app animations that should hold still meanwhile.
+
 ## v1.15.1
 
 - A folded sidebar stays folded from the first moment on every PlainShow site: `Theme::attributes()` prints it on `<html>` from the shared `ps_sidebar` cookie.

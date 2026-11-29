@@ -646,11 +646,14 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
         border: 1px solid var(--ps-glass-edge-inner); border-radius: calc(var(--ps-frame-radius) - var(--ps-frame-pad));
         background: var(--ps-glass-tint-inner);
     }
-    /* The contents narrow with the sidebar and clip at the inner panel, so the
-       folded rail shows only the icons, the mark and the avatar. */
-    .ps-sidebar > * { width: calc(var(--ps-sidebar-open) - var(--ps-sidebar-gap) - 2px - 2 * var(--ps-sidebar-inset)); }
-    .ps-sidebar { clip-path: inset(0 0 0 0 round var(--ps-frame-radius)); }
-    :root[data-ps-shell-ready] .ps-sidebar { transition: clip-path .2s cubic-bezier(.2, .8, .2, 1); }
+    /* The frame keeps its shape at every width; what is inside narrows with
+       it and is cut at the inner panel, so the folded rail shows only the
+       icons, the mark and the avatar. The sidebar and the content move as one:
+       the column's width is the only thing that animates (js/shell.js marks
+       <html> with data-ps-shell-moving meanwhile, for apps whose own
+       animations should hold still). */
+    :root[data-ps-shell-ready] .ps-shell { transition: grid-template-columns .32s cubic-bezier(.32, .72, 0, 1); }
+    .ps-sidebar__brand, .ps-sidebar__label { overflow: hidden; white-space: nowrap; }
     .ps-sidebar .ps-me.is-open { z-index: 5; }
     .ps-sidebar .ps-dropdown__menu--up { right: auto; width: calc(var(--ps-sidebar-open) - var(--ps-sidebar-gap) - 2px - 2 * var(--ps-sidebar-inset)); }
     .ps-sidebar .ps-nav__item, .ps-sidebar .ps-me__button { overflow: hidden; white-space: nowrap; }
@@ -670,15 +673,10 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
     .ps-sidebar__toggle:hover { background: var(--ps-hover); color: var(--ps-text); }
 
     /* Folded, and not pointed at or used from the keyboard: the rail.
-       Opening is at once: the content makes room in one step and only the
-       sidebar's edge moves (a clip, cheap to draw). Folding waits a moment
-       after the pointer leaves, slides the edge in, then gives the room back. */
+       Folding waits a moment after the pointer leaves, so passing over it
+       does not set it moving. */
     :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) { --ps-sidebar: calc(var(--ps-sidebar-rail) + var(--ps-sidebar-gap)); }
-    :root[data-ps-shell-ready][data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) { transition: grid-template-columns 0s linear .32s; }
-    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar { clip-path: inset(0 calc(100% - var(--ps-sidebar-rail)) 0 0 round var(--ps-frame-radius)); }
-    :root[data-ps-shell-ready][data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar { transition: clip-path .2s cubic-bezier(.4, 0, .2, 1) .12s; }
-    :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar > * { width: calc(var(--ps-sidebar-rail) - 2px - 2 * var(--ps-sidebar-inset)); }
-    :root[data-ps-shell-ready][data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar > * { transition: width 0s linear .32s; }
+    :root[data-ps-shell-ready][data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) { transition-delay: .14s; }
     :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar :is(.ps-brand__logo, .ps-brand__suffix, .ps-sidebar__label, .ps-nav__count, .ps-sidebar__toggle) { opacity: 0; pointer-events: none; }
     :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar .ps-sidebar__brand::before { opacity: 1; }
     :root[data-ps-sidebar='collapsed'] .ps-shell:not(:has(> .ps-sidebar:hover, > .ps-sidebar :focus-visible, > .ps-sidebar .is-open)) > .ps-sidebar .ps-me__button { padding-left: 5px; }

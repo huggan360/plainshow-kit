@@ -79,6 +79,14 @@
     if (!root.hasAttribute('data-ps-sidebar')) root.setAttribute('data-ps-sidebar', readCookie(COOKIE) === 'collapsed' ? 'collapsed' : 'open');
     window.PlainShowShell = { fold: function () { set('collapsed'); }, open: function () { set('open'); } };
 
+    // While the sidebar's column moves, <html> carries data-ps-shell-moving.
+    function moving(event) {
+        if (event.propertyName !== 'grid-template-columns' || !event.target.classList || !event.target.classList.contains('ps-shell')) return;
+        if (event.type === 'transitionrun') root.setAttribute('data-ps-shell-moving', '');
+        else root.removeAttribute('data-ps-shell-moving');
+    }
+    ['transitionrun', 'transitionend', 'transitioncancel'].forEach(function (type) { document.addEventListener(type, moving); });
+
     function start() {
         scan(document.body);
         new MutationObserver(function (records) {

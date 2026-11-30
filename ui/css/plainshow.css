@@ -129,9 +129,12 @@
     --ps-glass-bezel: 12px;
     --ps-glass-refraction: 24;
     --ps-glass-dispersion: 0;
+    /* What floats over the page on phones: a strong blur where there is no
+       lens, a light one where the lens bends it (more would hide the bending). */
+    --ps-glass-float-blur: 14px;
 }
 /* With the lens on, the bent rim carries the depth: less blur. */
-:root.ps-glass-lens { --ps-glass-blur: 3px; --ps-glass-blur-bar: 10px; }
+:root.ps-glass-lens { --ps-glass-blur: 3px; --ps-glass-blur-bar: 10px; --ps-glass-float-blur: 2px; }
 
 [data-theme='light'] {
     color-scheme: light;
@@ -631,8 +634,9 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
         background: var(--ps-glass-tint-inner) padding-box;
         box-shadow: 0 0 0 1px var(--ps-glass-float-edge), inset 0 0 0 1px var(--ps-glass-edge-inner), var(--ps-glass-float-shadow);
         overflow-x: hidden; overscroll-behavior: contain; scrollbar-width: none;
-        -webkit-backdrop-filter: blur(16px) saturate(var(--ps-glass-saturate));
-        backdrop-filter: var(--ps-glass-url,) blur(16px) saturate(var(--ps-glass-saturate));
+        --ps-glass-bezel: 14px; --ps-glass-refraction: 28;
+        -webkit-backdrop-filter: blur(var(--ps-glass-float-blur)) saturate(var(--ps-glass-saturate));
+        backdrop-filter: var(--ps-glass-url,) blur(var(--ps-glass-float-blur)) saturate(var(--ps-glass-saturate));
         transform: translateX(calc(-100% - 24px)); visibility: hidden;
         transition: transform .36s cubic-bezier(.32, .72, 0, 1), visibility 0s .36s;
     }
@@ -671,10 +675,22 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
     .ps-topbar > .ps-btn--ghost, .ps-topbar > .ps-dropdown > .ps-btn--ghost, .ps-topbar > .ps-switcher > .ps-btn--ghost {
         border: 1px solid var(--ps-glass-float-edge); background: var(--ps-glass-float); color: var(--ps-text);
         box-shadow: var(--ps-glass-float-shadow);
-        -webkit-backdrop-filter: blur(14px) saturate(var(--ps-glass-saturate));
-        backdrop-filter: blur(14px) saturate(var(--ps-glass-saturate));
+        --ps-glass-bezel: 14px; --ps-glass-refraction: 22;
+        -webkit-backdrop-filter: blur(var(--ps-glass-float-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
+        backdrop-filter: var(--ps-glass-url,) blur(var(--ps-glass-float-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
     }
-    .ps-topbar .ps-switcher__panel, .ps-topbar .ps-dropdown__menu { max-width: calc(100vw - 16px); }
+    /* Its menus (the service switcher) are clear glass too, no solid panel inside. */
+    .ps-topbar .ps-switcher__panel, .ps-topbar .ps-dropdown__menu {
+        max-width: calc(100vw - 16px); border-color: var(--ps-glass-float-edge); border-radius: 26px;
+        background: var(--ps-glass-float); box-shadow: var(--ps-glass-float-shadow);
+        --ps-glass-bezel: 18px; --ps-glass-refraction: 30;
+        -webkit-backdrop-filter: blur(calc(var(--ps-glass-float-blur) + 4px)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
+        backdrop-filter: var(--ps-glass-url,) blur(calc(var(--ps-glass-float-blur) + 4px)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
+    }
+    .ps-topbar .ps-switcher__grid { padding: 4px; border: 0; background: none; box-shadow: none; }
+    .ps-topbar .ps-switcher__app { border-radius: 18px; color: var(--ps-text); }
+    .ps-topbar .ps-switcher__app.is-current, .ps-topbar .ps-switcher__app:hover { background: var(--ps-glass-chip-hover); }
+    .ps-topbar .ps-switcher__app.is-current .bx { color: var(--ps-accent); }
     :root[data-ps-bars='hidden'] .ps-topbar { transform: translateY(calc(-100% - 16px)); }
 
     .ps-content { padding: 4px 8px calc(104px + env(safe-area-inset-bottom)); }
@@ -686,9 +702,9 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
         border: 1px solid var(--ps-glass-float-edge); border-radius: 999px;
         background: var(--ps-glass-float); box-shadow: var(--ps-glass-float-shadow);
         overflow-x: auto; scrollbar-width: none;
-        --ps-glass-bezel: 16px; --ps-glass-refraction: 26;
-        -webkit-backdrop-filter: blur(14px) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
-        backdrop-filter: var(--ps-glass-url,) blur(14px) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
+        --ps-glass-bezel: 20px; --ps-glass-refraction: 34;
+        -webkit-backdrop-filter: blur(var(--ps-glass-float-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
+        backdrop-filter: var(--ps-glass-url,) blur(var(--ps-glass-float-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
         transition: transform .4s cubic-bezier(.32, .72, 0, 1);
     }
     .ps-tabbar::-webkit-scrollbar { display: none; }
@@ -810,18 +826,20 @@ a.ps-row:hover .ps-row__title { color: var(--ps-text); text-decoration: underlin
         pointer-events: auto; height: 56px; padding: 0 6px 0 6px; gap: 6px;
         border: 1px solid var(--ps-glass-float-edge); border-radius: 999px;
         background: var(--ps-glass-float); box-shadow: var(--ps-glass-float-shadow);
-        -webkit-backdrop-filter: blur(14px) saturate(var(--ps-glass-saturate));
-        backdrop-filter: blur(14px) saturate(var(--ps-glass-saturate));
+        --ps-glass-bezel: 20px; --ps-glass-refraction: 34;
+        -webkit-backdrop-filter: blur(var(--ps-glass-float-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
+        backdrop-filter: var(--ps-glass-url,) blur(var(--ps-glass-float-blur)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
     }
     .ps-topnav__inner .ps-btn--icon { border-radius: 999px; }
     .ps-topnav__links, .ps-topnav__search { display: none; }
     .ps-topnav__toggle { display: inline-flex; }
     .ps-topnav.is-open .ps-topnav__sheet {
         pointer-events: auto; display: grid; gap: 2px; margin-top: 8px; padding: 8px;
-        border: 1px solid var(--ps-glass-edge); border-radius: 24px;
-        background: var(--ps-glass-tint-thick); box-shadow: var(--ps-shadow);
-        -webkit-backdrop-filter: blur(24px) saturate(var(--ps-glass-saturate));
-        backdrop-filter: blur(24px) saturate(var(--ps-glass-saturate));
+        border: 1px solid var(--ps-glass-float-edge); border-radius: 26px;
+        background: var(--ps-glass-float); box-shadow: var(--ps-glass-float-shadow);
+        --ps-glass-bezel: 18px; --ps-glass-refraction: 30;
+        -webkit-backdrop-filter: blur(calc(var(--ps-glass-float-blur) + 4px)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
+        backdrop-filter: var(--ps-glass-url,) blur(calc(var(--ps-glass-float-blur) + 4px)) saturate(var(--ps-glass-saturate)) brightness(var(--ps-glass-brightness));
         max-height: calc(100vh - 90px); max-height: calc(100dvh - 90px - env(safe-area-inset-top)); overflow-y: auto; overscroll-behavior: contain;
         animation: ps-rise .2s ease;
     }

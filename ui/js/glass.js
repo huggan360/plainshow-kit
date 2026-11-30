@@ -13,8 +13,9 @@
  * in backdrop-filter. Only Chromium runs SVG filters behind an element, so
  * elsewhere this does nothing and the CSS glass stays as it is.
  *
- * Surfaces: .ps-glass, [data-ps-glass], frames, page headings, bars, menus
- * and toasts. Each may set, in CSS:
+ * Surfaces: .ps-glass, [data-ps-glass], frames, page headings, bars (and
+ * the floating buttons and pills they become on phones), menus and toasts.
+ * Each may set, in CSS:
  *   --ps-glass-bezel       width of the bending rim (18px)
  *   --ps-glass-refraction  how far it bends, in px (30; 0 turns the lens off)
  *   --ps-glass-dispersion  colour split, 0 to 1 (0: it costs three passes)
@@ -28,7 +29,7 @@
     'use strict';
     if (window.PlainShowGlass) return;
 
-    var SELECTOR = '.ps-glass, [data-ps-glass], .ps-frame, .ps-page-head, .ps-sidebar, .ps-topbar, .ps-topnav, .ps-tabbar, .ps-toast, .ps-dropdown__menu, .ps-switcher__panel';
+    var SELECTOR = '.ps-glass, [data-ps-glass], .ps-frame, .ps-page-head, .ps-sidebar, .ps-topbar, .ps-topbar .ps-btn, .ps-topnav, .ps-topnav__inner, .ps-topnav__sheet, .ps-tabbar, .ps-toast, .ps-dropdown__menu, .ps-switcher__panel';
     var SVG_NS = 'http://www.w3.org/2000/svg';
     var MAP_SCALE = 0.5;     // the map is drawn at half size and stretched; it is smooth
     var MAP_MAX = 1200;      // longest side of a map, in map pixels

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.16.1
+
+- The floating glass on phones bends what is behind it: where the lens runs (Chromium) the tab bar, the top bar's buttons, the blog's bar and the drawer's ring have a light blur, so the bending at the rim shows instead of being blurred away. Elsewhere they keep the stronger blur (`--ps-glass-float-blur`).
+- The top bar's buttons get the lens, and its menus (the service switcher) are clear glass on phones, with no solid panel inside.
+
 ## v1.16.0
 
 - Phones get a new layout. No bars across the screen: the top bar is only its buttons, floating as clear glass, and the tab bar is a floating glass pill. Both slide away while the page scrolls down and come back when it scrolls up.

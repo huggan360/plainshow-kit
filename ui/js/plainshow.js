@@ -134,21 +134,13 @@
             return;
         }
 
-        var shell = document.querySelector('.ps-shell');
-        if (shell && target.closest('[data-ps-menu-toggle]')) {
-            shell.classList.toggle('is-menu-open');
-            event.preventDefault();
-        } else if (shell && shell.classList.contains('is-menu-open') && !target.closest('.ps-sidebar')) {
-            shell.classList.remove('is-menu-open');
-        }
+        // The drawer ([data-ps-menu-toggle]) is js/shell.js's.
     });
 
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'Escape') return;
         closeAll(null);
         document.querySelectorAll('.ps-topnav.is-open').forEach(function (nav) { nav.classList.remove('is-open'); });
-        var shell = document.querySelector('.ps-shell.is-menu-open');
-        if (shell) shell.classList.remove('is-menu-open');
     });
 
     /* Buttons inside forms show a spinner while the request runs. */

@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.16.0
+
+- Phones get a new layout. No bars across the screen: the top bar is only its buttons, floating as clear glass, and the tab bar is a floating glass pill. Both slide away while the page scrolls down and come back when it scrolls up.
+- The drawer is a floating frame that fits the part of the screen the browser leaves visible, so its foot (the account) is never hidden behind the browser bar. A tap beside it, a swipe to the left, Esc, the X in its corner or following one of its links closes it.
+- \`js/shell.js\` owns the drawer for every app: any \`[data-ps-menu-toggle]\` opens it (\`data-ps-menu="open"\` on \`<html>\`), \`[data-ps-menu-close]\` closes it, and \`PlainShowShell.openMenu()\`/\`closeMenu()\` do it from code. Apps keep no state of their own for it.
+- Blog-style top navigation is a floating glass pill on phones, with its sheet opening below it.
+- Narrower margins on phones (8 px), and toasts sit above the tab bar.
+- \`--ps-glass-float\`, \`--ps-glass-float-edge\` and \`--ps-glass-float-shadow\`: the clear glass of what floats over the page.
+
 ## v1.15.2
 
 - The sidebar and the content move together: the frame keeps its shape while it grows and shrinks, what is inside it widens with it, and the content beside it changes size at the same speed and easing.
